@@ -1,6 +1,6 @@
 # fastapi 패키지에서 FastAPI 클래스를 가져온다.
 from fastapi import FastAPI
-
+from routers.items import router as items_router
 app = FastAPI(title="상품 API")
 
 # GET, POST, PUT, PATCH, DELETE 
@@ -15,8 +15,5 @@ def root():
 def check_server():
   return {"status" : "pong"}
 
-# 경로 데코레이터
-# /post/[id] 동적 uri 처리
-@app.get("/items/{item_id}")
-def read_item(item_id : int):
-  return {"item_id" : item_id}
+# 상품에 관련된 라우터를 FastAPI에 등록
+app.include_router(items_router)
