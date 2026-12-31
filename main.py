@@ -1,19 +1,22 @@
 # fastapi 패키지에서 FastAPI 클래스를 가져온다.
 from fastapi import FastAPI
-from routers.items import router as items_router
+from routers.items import router as items_router # Alias
+
 app = FastAPI(title="상품 API")
 
-# GET, POST, PUT, PATCH, DELETE 
-# @ : 데코레이터 문법 - 아래 메서드를 추가하겠다는 의미
-# URL 경로 / -> 서버의 root 경로
-@app.get('/')
+# GET 메서드 
+# 데코레이터 문법
+# URL 경로 / -> 서버의 루트 경로
+# http://127.0.0.1:8000/
+@app.get("/")
 def root():
-  return {"message": "Hello World!"}
+    return {"message": "Hello World"}
 
-# http://localhost:8000/ping
-@app.get('/ping')
+# http://127.0.0.1:8000/ping
+@app.get("/ping")
 def check_server():
-  return {"status" : "pong"}
+    return {"status": "pong"}
 
-# 상품에 관련된 라우터를 FastAPI에 등록
+# 상품에 관련된 라우터를 FastAPI 등록
 app.include_router(items_router)
+
